@@ -32,7 +32,7 @@ A = B.A
 NAME = "Aushang_Altenbaunaer_Strasse_26_Variante_B3"
 PANEL = B2.PANEL
 HERO = (98, 140)             # mm, unter der Überschrift
-HOUSE_AT = (152, 171)        # Ring in der freien Fläche der rechten Spalte zwischen Kennzahlen und Ausstattung
+HOUSE_AT = (150, 57)         # Ring in der freien Fläche der rechten Spalte zwischen Adresse und Kennzahlen
 
 
 def prepare_image():
@@ -66,7 +66,36 @@ def html(house_at=HOUSE_AT):
     for old, new in rep:
         assert page.count(old) == 1, old
         page = page.replace(old, new)
+    # Erstbezug steht schon in der Überschriftzeile: Kennzahl „Jan. 2027“ entfällt, Platz für die Ausstattung
+    import re
+    page, n = re.subn(r'<div class="fig"><span class="val num">Jan\.\s2027</span><span class="lab">Erstbezug</span></div>',
+                      "", page)
+    assert n == 1, "Kennzahl Erstbezug nicht gefunden"
+    # Ausstattung: statt kleinem Fließtext eine eigene Liste „In jeder Wohnung“, dazu kurz „Im Haus“
+    page, n = re.subn(r'      <div>\n        <div class="kicker">Ausstattung</div>\n        <p class="body">.*?</p>\n      </div>\n',
+                      features_html(), page, flags=re.S)
+    assert n == 1, "Ausstattungsblock nicht gefunden"
     return page
+
+
+FEATURES = [  # (Merkmal, Ergänzung) – Angaben aus dem Exposé
+    ("Neue Einbauküche", "inklusive aller Geräte, mit Geschirrspüler"),
+    ("Fußbodenheizung", "in allen Räumen, einzeln regelbar"),
+    ("Bad mit bodengleicher Dusche", "und Handtuchheizkörper"),
+    ("Hochwertiger Designboden", ""),
+    ("Dreifachverglasung", "elektrische Rollläden, Außenjalousien"),
+    ("Glasfaser-Internet", "WLAN in jedem Raum"),
+]
+
+
+def features_html():
+    items = "".join(f'<li><b>{k}</b>{f"<span>{t}</span>" if t else ""}</li>' for k, t in FEATURES)
+    parking = B.PARKING.split(",")[0]
+    return (f'      <div class="ausstattung">\n        <div class="kicker accent">In jeder Wohnung</div>\n'
+            f'        <ul class="feat">{items}</ul>\n'
+            f'        <p class="house"><b>Im Haus:</b> Wärmepumpe und Photovoltaik mit Speicher senken die Nebenkosten. '
+            f'Kellerraum je Wohnung, Waschküche, Garten. Stellplätze für {parking}{B.NB}€ im Monat, Wallbox möglich.</p>\n'
+            f'      </div>\n')
 
 
 def main():
