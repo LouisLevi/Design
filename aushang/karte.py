@@ -50,19 +50,25 @@ def plate(x, y, text, size, anchor, fill):
             f'fill="{fill}"/>')
 
 
-def load():
-    if not CACHE.exists():
-        CACHE.parent.mkdir(parents=True, exist_ok=True)
-        data = urllib.parse.urlencode({"data": QUERY.read_text()}).encode()
+def load(cache=CACHE, query=QUERY):
+    if not cache.exists():
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        data = urllib.parse.urlencode({"data": query.read_text()}).encode()
         for url in SERVERS:
             try:
                 req = urllib.request.Request(url, data=data, headers={"User-Agent": "expose-karte/1.0"})
-                CACHE.write_bytes(urllib.request.urlopen(req, timeout=240).read())
-                json.loads(CACHE.read_text())
+                cache.write_bytes(urllib.request.urlopen(req, timeout=300).read())
+                json.loads(cache.read_text())
                 break
             except Exception as err:  # nächster Server
                 print(url, err)
-    return json.loads(CACHE.read_text())["elements"]
+    return json.loads(cache.read_text())["elements"]
+
+
+# Hintergrundkarte: größerer Ausschnitt, nur Straßen und Bahnlinien
+BG_CACHE = Path.home() / ".cache" / "expose" / "osm_kassel_hintergrund.json"
+BG_QUERY = ROOT / "karte_hintergrund.overpassql"
+BG_BOX = (51.215, 9.360, 51.350, 9.590)   # Süd, West, Nord, Ost – wie in der Abfrage
 
 
 class Proj:
@@ -220,10 +226,11 @@ def background(w_mm, h_mm, km_w, house_at, colors, out=None, clip_id="bgclip"):
     # Kontrolle: Ausschnitt muss innerhalb der geladenen Daten liegen (Abfrage-Rechteck)
     lat_half = h_mm / 2 / mm_per_km / 110.57
     lon_half = w_mm / 2 / mm_per_km / kx
-    assert 51.262 <= center[0] - lat_half and center[0] + lat_half <= 51.326, "Ausschnitt größer als die Kartendaten (Breite)"
-    assert 9.395 <= center[1] - lon_half and center[1] + lon_half <= 9.560, "Ausschnitt größer als die Kartendaten (Länge)"
+    s_, w_, n_, e_ = BG_BOX
+    assert s_ <= center[0] - lat_half and center[0] + lat_half <= n_, "Ausschnitt größer als die Kartendaten (Breite)"
+    assert w_ <= center[1] - lon_half and center[1] + lon_half <= e_, "Ausschnitt größer als die Kartendaten (Länge)"
     roads, rails = {}, []
-    for e in load():
+    for e in load(BG_CACHE, BG_QUERY):
         t = e.get("tags", {})
         if e["type"] != "way":
             continue

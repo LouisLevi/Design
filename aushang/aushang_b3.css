@@ -1,0 +1,12 @@
+/* Variante B3 = Variante B mit Hintergrundkarte (wie B2) und großer Überschrift über die volle Breite */
+@import url("aushang_b.css");
+
+.bgmap { position: absolute; left: 0; top: 0; width: 186mm; height: 235mm; display: block; }
+
+.headline { position: absolute; left: 10mm; right: 10mm; top: 9mm; }
+.headline h1 { font-size: 41pt; line-height: 42pt; letter-spacing: -0.02em; margin-top: 2.5mm; white-space: nowrap; color: var(--ink); }
+
+.hero { top: 38mm; height: 140mm; }
+.hero-cap { top: 181mm; }
+.side { top: 38mm; }
+.address { margin-top: 0; font-size: 13pt; line-height: 18pt; }
