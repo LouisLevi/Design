@@ -1,0 +1,73 @@
+/* Aushang Variante B: dunkles Tableau (Farben wie die dunkle Exposé-Variante) in 12 mm weißem Rand */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --panel: #161513;
+  --ink: #ece6dc;
+  --body-ink: #d3ccc1;
+  --graphite: #a39c92;
+  --rule: #3b3732;
+  --accent: #c9a27a;
+  --paper: #fff;
+  --print-ink: #1b1a18;
+  --print-graphite: #67625b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #e9e6e1; font-family: "Plex", sans-serif; font-size: 9pt; line-height: 13pt; font-kerning: normal; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 0 0 0.3mm #d4cfc7; } }
+
+.panel { position: absolute; left: 12mm; top: 12mm; width: 186mm; height: 235mm; background: var(--panel); color: var(--ink); }
+
+/* Typografie */
+.kicker { font-size: 7.4pt; line-height: 11pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); }
+.kicker.accent { color: var(--accent); font-size: 8.4pt; letter-spacing: 0.18em; }
+.display { font-family: "NR Display", serif; font-weight: 300; }
+.num { font-feature-settings: "tnum", "lnum"; }
+.caption { font-size: 6.8pt; line-height: 9.5pt; color: var(--graphite); }
+.caption b { font-weight: 500; color: var(--ink); }
+
+/* Bild links oben, randabfallend im Feld */
+.hero { position: absolute; left: 0; top: 0; width: 98mm; height: 163mm; object-fit: cover; display: block; }
+.hero-cap { position: absolute; left: 10mm; top: 166mm; width: 85mm; }
+
+/* rechte Spalte */
+.side { position: absolute; left: 108mm; top: 10mm; width: 68mm; bottom: 10mm; display: flex; flex-direction: column; justify-content: space-between; }
+.title { font-size: 40pt; line-height: 41pt; letter-spacing: -0.02em; margin-top: 6mm; color: var(--ink); }
+.address { font-family: "NR Text", serif; font-weight: 350; font-size: 12pt; line-height: 16.5pt; margin-top: 5mm; color: var(--body-ink); }
+
+.figs { border-top: 0.75pt solid var(--ink); }
+.fig { display: grid; grid-template-columns: 35mm 1fr; align-items: baseline; column-gap: 3mm; padding: 2.6mm 0 2.4mm; border-bottom: 0.5pt solid var(--rule); }
+.fig .val { font-family: "NR Display", serif; font-weight: 300; font-size: 22pt; line-height: 24pt; color: var(--accent); white-space: nowrap; letter-spacing: -0.01em; }
+.fig .lab { font-size: 7.6pt; line-height: 10.5pt; color: var(--body-ink); hyphens: manual; }
+
+.body { font-size: 8.4pt; line-height: 12.5pt; color: var(--body-ink); margin-top: 2.5mm; text-wrap: pretty; }
+
+/* Kontakt links unten mit QR-Code auf hellem Feld (Ruhezone für sicheres Scannen) */
+.contact { position: absolute; left: 10mm; width: 88mm; bottom: 10mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 14pt; line-height: 18pt; margin-top: 1.5mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 20pt; line-height: 22pt; margin-top: 1mm; letter-spacing: -0.005em; }
+.contact .mail { font-size: 8.4pt; line-height: 12pt; margin-top: 1mm; color: var(--body-ink); }
+.qr { display: flex; flex-direction: column; align-items: center; gap: 1.8mm; }
+.qr .tile { background: #f4f0e9; padding: 3mm; }
+.qr .tile img { display: block; width: 24mm; height: 24mm; }
+.qr figcaption { width: 30mm; text-align: center; font-size: 6.4pt; line-height: 8.5pt; color: var(--graphite); letter-spacing: 0.04em; }
+
+/* Abreißstreifen auf weißem Papier */
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 44mm; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-top: 0.5pt dashed var(--print-graphite); color: var(--print-ink); }
+.strip { position: relative; border-left: 0.5pt dashed var(--print-graphite); }
+.strip:last-child { border-right: 0.5pt dashed var(--print-graphite); }
+.strip-text { position: absolute; left: 50%; top: 19.5mm; width: 42mm; transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex; flex-direction: column; gap: 0.6mm; text-align: center; white-space: nowrap; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.6pt; line-height: 10pt; }
+.strip-text .tel { font-size: 9.6pt; line-height: 11pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
+.strip-text .mail { font-size: 6.2pt; line-height: 8pt; color: var(--print-graphite); }
