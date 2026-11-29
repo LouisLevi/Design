@@ -1,0 +1,76 @@
+/* Aushang A4: gleiche Schriften und Farben wie das Exposé, 12 mm Rand ringsum (druckt auf jedem Drucker) */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #1b1a18;
+  --graphite: #67625b;
+  --rule: #d9d3c9;
+  --accent: #7a5840;
+  --paper: #fff;
+  --body-ink: #2b2926;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); font-size: 9pt; line-height: 13pt; font-kerning: normal; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 0 0 0.3mm #d4cfc7; } }
+
+.grid { position: absolute; left: 12mm; right: 12mm; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
+
+/* Typografie */
+.kicker { font-size: 7.4pt; line-height: 11pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); }
+.kicker.top { font-size: 9pt; line-height: 12pt; letter-spacing: 0.18em; color: var(--ink); }
+.display { font-family: "NR Display", serif; font-weight: 300; }
+.title { font-size: 44pt; line-height: 45pt; letter-spacing: -0.02em; margin-top: 5mm; }
+.lead { font-family: "NR Text", serif; font-weight: 350; font-size: 12pt; line-height: 16.5pt; color: var(--ink); text-wrap: pretty; }
+.small { font-size: 7.4pt; line-height: 10.5pt; color: var(--graphite); }
+.caption { font-size: 6.8pt; line-height: 9.5pt; color: var(--graphite); margin-top: 1.8mm; }
+.caption b { font-weight: 500; color: var(--ink); }
+.num { font-feature-settings: "tnum", "lnum"; }
+.rule-accent { border-top: 0.75pt solid var(--accent); }
+
+figure img { display: block; width: 100%; height: 80mm; object-fit: cover; }
+
+.hook { display: flex; align-items: flex-end; gap: 3.5mm; margin-top: 4.5mm; }
+.hook .big { font-family: "NR Display", serif; font-weight: 300; font-size: 50pt; line-height: 38pt; color: var(--accent); }
+.hook .small { max-width: 58mm; color: var(--body-ink); }
+
+/* Wohnungen */
+table { border-collapse: collapse; width: 100%; margin-top: 2.5mm; }
+.overview th { font-size: 6.4pt; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--graphite); text-align: left; padding-bottom: 2.5pt; border-bottom: 0.75pt solid var(--ink); }
+.overview td { font-size: 8.4pt; line-height: 12pt; padding: 3.2pt 0 2.8pt; border-bottom: 0.5pt solid var(--rule); white-space: nowrap; }
+.overview .unit { font-family: "NR Text", serif; font-weight: 400; font-size: 9.6pt; }
+.overview .r { text-align: right; }
+.overview td, .overview th { padding-right: 3mm; }
+.overview td:last-child, .overview th:last-child { padding-right: 0; }
+
+/* Ausstattung */
+.spec { display: grid; grid-template-columns: 17mm 1fr; margin-top: 2.5mm; }
+.spec dt, .spec dd { font-size: 8.2pt; line-height: 11.5pt; padding: 2.1pt 0 1.9pt; border-bottom: 0.5pt solid var(--rule); }
+.spec dt { color: var(--graphite); }
+.spec dd { color: var(--body-ink); }
+.spec dt:first-of-type, .spec dt:first-of-type + dd { border-top: 0.75pt solid var(--ink); }
+
+/* Kontakt */
+.contact { border-top: 0.75pt solid var(--ink); padding-top: 3.5mm; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 17pt; line-height: 21pt; margin-top: 1.5mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 25pt; line-height: 27pt; letter-spacing: -0.005em; }
+.contact .mail { font-size: 9.5pt; line-height: 13pt; margin-top: 1mm; color: var(--body-ink); }
+
+/* Abreißstreifen: Schnittlinien gestrichelt, Text um 90° gedreht */
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 46mm; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-top: 0.5pt dashed var(--graphite); }
+.strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
+.strip:last-child { border-right: 0.5pt dashed var(--graphite); }
+.strip-text { position: absolute; left: 50%; top: 20.3mm; width: 42mm; transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex; flex-direction: column; gap: 0.6mm; text-align: center; white-space: nowrap; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.6pt; line-height: 10pt; }
+.strip-text .tel { font-size: 9.6pt; line-height: 11pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
+.strip-text .mail { font-size: 6.2pt; line-height: 8pt; color: var(--graphite); }
