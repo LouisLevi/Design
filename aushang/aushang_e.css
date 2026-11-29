@@ -55,7 +55,7 @@ body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); 
 
 /* Kontakt auf der Fläche */
 .contact { display: grid; grid-template-columns: 52mm 1fr auto; column-gap: 6mm; align-items: start;
-  margin: 3.5mm var(--pad) 0; padding: 3.5mm 0 5mm; border-top: 0.75pt solid var(--ink); }
+  margin: 3.5mm var(--pad) 0; padding: 3.5mm 0 4.5mm; border-top: 0.75pt solid var(--ink); }
 .contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 15pt; line-height: 19pt; margin-top: 1.2mm; }
 .contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 26pt; line-height: 27pt; letter-spacing: -0.005em; }
 .contact .mail { font-size: 8.6pt; line-height: 12pt; margin-top: 1mm; color: var(--body-ink); }
@@ -64,12 +64,12 @@ body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); 
 .qr figcaption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); text-align: right; }
 
 /* Abreißstreifen auf weißem Papier */
-.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 35mm; display: grid; grid-template-columns: repeat(8, 1fr);
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 36mm; display: grid; grid-template-columns: repeat(8, 1fr);
   border-top: 0.5pt dashed var(--graphite); }
 .strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
 .strip:last-child { border-right: 0.5pt dashed var(--graphite); }
-.strip-text { position: absolute; left: 50%; top: 14.5mm; width: 29mm; transform: translate(-50%, -50%) rotate(-90deg);
+.strip-text { position: absolute; left: 50%; top: 16.6mm; width: 29mm; transform: translate(-50%, -50%) rotate(-90deg);
   display: flex; flex-direction: column; gap: 0.5mm; text-align: center; white-space: nowrap; }
-.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.2pt; line-height: 9.6pt; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 7.6pt; line-height: 9pt; }
 .strip-text .tel { font-size: 9.4pt; line-height: 10.8pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
 .strip-text .name { font-size: 7pt; line-height: 8.4pt; color: var(--graphite); }
