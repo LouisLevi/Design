@@ -1,0 +1,75 @@
+/* Aushang Variante E: eine warme Fläche trägt Foto, Karte, Text und Kontakt; 12 mm Außenrand */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #1b1a18;
+  --body-ink: #2b2926;
+  --graphite: #67625b;
+  --rule: #d3ccc0;
+  --accent: #7a5840;
+  --panel: #f1ede6;   /* = Kartengrund */
+  --paper: #fff;
+  --pad: 8mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); font-size: 9pt; line-height: 13pt; font-kerning: normal; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 0 0 0.3mm #d4cfc7; } }
+.grid { position: absolute; left: 12mm; right: 12mm; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
+
+.kicker { font-size: 7.4pt; line-height: 11pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); }
+.kicker.top { font-size: 8.6pt; line-height: 12pt; letter-spacing: 0.18em; color: var(--ink); }
+.display { font-family: "NR Display", serif; font-weight: 300; }
+.num { font-feature-settings: "tnum", "lnum"; }
+.caption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); }
+.caption b { font-weight: 500; color: var(--ink); }
+
+/* die Fläche */
+.panel { position: absolute; left: 12mm; top: 18.5mm; width: 186mm; background: var(--panel); }
+.hero { display: block; width: 186mm; height: var(--img-h); }
+
+/* Karte schließt direkt an das Foto an, Text daneben auf derselben Fläche */
+.row { display: flex; }
+.map-cell { flex: none; line-height: 0; }
+.map { display: block; }
+.map-label { font-family: "Plex", sans-serif; font-size: 2.15px; font-weight: 500; letter-spacing: 0.1px; fill: var(--ink); }
+.map-house { font-size: 2.5px; }
+.map-small { font-family: "Plex", sans-serif; font-size: 1.8px; fill: var(--graphite); }
+.text { flex: 1; padding: 5mm var(--pad) 0 7mm; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 1mm; }
+.title { font-size: 28pt; line-height: 29pt; letter-spacing: -0.018em; }
+.facts { border-collapse: collapse; width: 100%; }
+.facts td { font-size: 7.9pt; line-height: 10.8pt; padding: 1.7pt 0 1.5pt; border-bottom: 0.5pt solid var(--rule); vertical-align: baseline; }
+.facts tr:first-child td { border-top: 0.75pt solid var(--ink); }
+.facts td:first-child { color: var(--graphite); padding-right: 3mm; white-space: nowrap; }
+.facts td:last-child { text-align: right; font-feature-settings: "tnum", "lnum"; }
+
+.cap { padding: 2.2mm var(--pad) 0 var(--pad); }
+
+/* Kontakt auf der Fläche */
+.contact { display: grid; grid-template-columns: 52mm 1fr auto; column-gap: 6mm; align-items: start;
+  margin: 3.5mm var(--pad) 0; padding: 3.5mm 0 5mm; border-top: 0.75pt solid var(--ink); }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 15pt; line-height: 19pt; margin-top: 1.2mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 26pt; line-height: 27pt; letter-spacing: -0.005em; }
+.contact .mail { font-size: 8.6pt; line-height: 12pt; margin-top: 1mm; color: var(--body-ink); }
+.qr { display: flex; align-items: flex-end; gap: 3mm; }
+.qr img { display: block; width: 25mm; height: 25mm; flex: none; }
+.qr figcaption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); text-align: right; }
+
+/* Abreißstreifen auf weißem Papier */
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 35mm; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-top: 0.5pt dashed var(--graphite); }
+.strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
+.strip:last-child { border-right: 0.5pt dashed var(--graphite); }
+.strip-text { position: absolute; left: 50%; top: 16mm; width: 31mm; transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex; flex-direction: column; gap: 0.5mm; text-align: center; white-space: nowrap; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.2pt; line-height: 9.6pt; }
+.strip-text .tel { font-size: 9.4pt; line-height: 10.8pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
+.strip-text .name { font-size: 7pt; line-height: 8.4pt; color: var(--graphite); }

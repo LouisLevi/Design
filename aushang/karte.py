@@ -33,6 +33,23 @@ COL = {  # Farben (hell, warm)
 }
 
 
+FONT = ROOT.parent / "expose" / "assets" / "fonts" / "IBMPlexSans-Medium.ttf"
+
+
+def text_w(text, size, spacing=0.1):
+    """Breite einer Beschriftung in mm (IBM Plex Sans Medium), für das Feld hinter dem Text."""
+    from PIL import ImageFont
+    return ImageFont.truetype(str(FONT), 200).getlength(text) / 200 * size + spacing * len(text)
+
+
+def plate(x, y, text, size, anchor, fill):
+    """Feld in Kartenfarbe hinter einer Beschriftung (y = Grundlinie), damit Linien sie nicht kreuzen."""
+    w = text_w(text, size)
+    x0 = x - w if anchor == "end" else x
+    return (f'<rect x="{x0 - 0.6:.2f}" y="{y - size * 0.86:.2f}" width="{w + 1.2:.2f}" height="{size * 1.2:.2f}" '
+            f'fill="{fill}"/>')
+
+
 def load():
     if not CACHE.exists():
         CACHE.parent.mkdir(parents=True, exist_ok=True)
@@ -96,7 +113,7 @@ def path(pts, proj, close=False):
     return d + ("Z" if close else "")
 
 
-def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img" / "karte.svg"):
+def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img" / "karte.svg", bg=None):
     els = load()
     proj = Proj(center, km_w, w_mm, h_mm)
     green, water, roads, rails, trams, rivers = [], [], {}, [], [], []
@@ -147,16 +164,19 @@ def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img
 
     hx, hy = proj(*HOUSE)
     labels = []
+    fill = bg or COL["bg"]
     for lat, lon, text, anchor, dy in PLACES:
         x, y = proj(lat, lon)
         dx = 1.8 if anchor == "start" else -1.8
-        labels.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="0.75" fill="{COL["ink"]}"/>'
+        labels.append(plate(x + dx, y + 0.9 + dy, text, 2.15, anchor, fill) +
+                      f'<circle cx="{x:.2f}" cy="{y:.2f}" r="0.75" fill="{COL["ink"]}"/>'
                       f'<text x="{x + dx:.2f}" y="{y + 0.9 + dy:.2f}" text-anchor="{anchor}" class="map-label">{text}</text>')
     # Nadel: Spitze genau auf dem Haus
     pin = (f'<g transform="translate({hx:.2f},{hy:.2f})">'
            f'<path d="M0,0 C-0.6,-2.2 -2.6,-3.4 -2.6,-5.6 A2.6,2.6 0 1 1 2.6,-5.6 C2.6,-3.4 0.6,-2.2 0,0Z" '
            f'fill="{COL["pin"]}" stroke="#ffffff" stroke-width="0.35"/>'
            f'<circle cx="0" cy="-5.6" r="0.95" fill="#ffffff"/></g>'
+           + plate(hx + 3.6, hy - 4.6, "Altenbaunaer Straße 26", 2.5, "start", fill) +
            f'<text x="{hx + 3.6:.2f}" y="{hy - 4.6:.2f}" class="map-label map-house">Altenbaunaer Straße 26</text>')
     km = proj.mm_per_km
     sx, sy = w_mm - 4 - km, h_mm - 3.2
@@ -166,7 +186,7 @@ def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img
              f'<text x="{sx + km / 2:.2f}" y="{sy - 1.2}" text-anchor="middle" class="map-small">1 km</text></g>')
     svg = (f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_mm} {h_mm}" '
            f'width="{w_mm}mm" height="{h_mm}mm"><defs><clipPath id="mapclip"><rect width="{w_mm}" height="{h_mm}"/></clipPath></defs>'
-           f'<g clip-path="url(#mapclip)"><rect width="{w_mm}" height="{h_mm}" fill="{COL["bg"]}"/>'
+           f'<g clip-path="url(#mapclip)"><rect width="{w_mm}" height="{h_mm}" fill="{bg or COL["bg"]}"/>'
            + poly(green, COL["green"]) + poly(water, COL["water"])
            + lines(rivers, COL["water"], 0.9)
            + lines(minor, COL["road"], 0.32) + lines(mid, COL["major"], 0.55) + lines(major, COL["major"], 0.8)
