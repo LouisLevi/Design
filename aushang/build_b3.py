@@ -49,9 +49,9 @@ def prepare_image():
     print(f"b3-haus.jpg: Ausschnitt x {x0}–{x0 + cw} von {w} px, {im.width}×{im.height} px für {HERO[0]} × {HERO[1]} mm")
 
 
-def html(house_at=HOUSE_AT):
+def html(house_at=HOUSE_AT, colors=None):
     page = B.html()
-    svg = KARTE.background(*PANEL, km_w=5.1, house_at=house_at, colors=B2.COLORS)
+    svg = KARTE.background(*PANEL, km_w=5.1, house_at=house_at, colors=colors or B2.COLORS)
     headline = ('<div class="headline"><div class="kicker accent">Erstbezug im Neubau · ab Januar 2027</div>'
                 '<h1 class="display">Wohnungen zu vermieten</h1></div>')
     rep = [
