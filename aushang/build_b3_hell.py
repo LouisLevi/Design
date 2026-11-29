@@ -15,7 +15,7 @@ B3 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(B3)
 A = B3.A
 NAME = "Aushang_Altenbaunaer_Strasse_26_Variante_B3_hell"
-COLORS = {"bg": None, "minor": "#e2dcd2", "mid": "#dbd4c9", "major": "#d7cfc4", "motorway": "#d5cdc1",
+COLORS = {"bg": None, "minor": "#e5e0d7", "mid": "#dfd9cf", "major": "#dcd5ca", "motorway": "#dad3c8",
           "rail": "#e1dbd1", "marker": "#7a5840"}
 
 

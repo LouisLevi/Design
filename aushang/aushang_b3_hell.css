@@ -1,12 +1,29 @@
-/* Variante B3 hell: gleiche Gestaltung wie B3, Farben der hellen Exposé-Variante auf warmem Hellbeige */
+/* Variante B3 hell: gleiche Gestaltung wie B3 auf warmem Hellbeige, mit mehr Kontrast:
+   Überschrift, Kennzahlen, Adresse und Telefonnummer im kräftigeren Schnitt (Newsreader Text Regular statt
+   Display Light), dunklere Schrift- und Akzentfarbe, kleine Texte etwas größer */
 @import url("aushang_b3.css");
 
 :root {
   --panel: #f1ede6;
-  --ink: #1b1a18;
-  --body-ink: #2b2926;
-  --graphite: #67625b;
-  --rule: #d3ccc0;
-  --accent: #7a5840;
+  --ink: #121110;
+  --body-ink: #1f1d1b;
+  --graphite: #4a453f;
+  --rule: #cbc2b4;
+  --accent: #6a4830;
 }
 .qr .tile { background: #ffffff; }
+
+.headline h1 { font-family: "NR Text", serif; font-weight: 400; font-size: 43pt; line-height: 44pt; letter-spacing: -0.022em; }
+.kicker { color: var(--graphite); }
+.kicker.accent { color: var(--accent); }
+.address { font-weight: 400; color: var(--ink); }
+.figs { border-top-color: var(--ink); }
+.fig .val { font-family: "NR Text", serif; font-weight: 400; font-size: 21pt; line-height: 24pt; letter-spacing: -0.015em; }
+.fig .lab { font-size: 8pt; line-height: 11pt; color: var(--body-ink); }
+.feat b { color: var(--ink); }
+.feat span { font-size: 7.8pt; line-height: 10.4pt; color: var(--graphite); }
+.house { font-size: 8pt; line-height: 11.4pt; }
+.caption { color: var(--graphite); }
+.contact .phone { font-family: "NR Text", serif; font-weight: 400; font-size: 21pt; line-height: 23pt; }
+.contact .mail { color: var(--body-ink); }
+.qr figcaption { color: var(--graphite); }
