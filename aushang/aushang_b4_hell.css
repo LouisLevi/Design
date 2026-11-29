@@ -1,0 +1,11 @@
+/* Variante B4 hell = Gestaltung B3 hell (mehr Kontrast, kräftiger Schnitt) + Inhalte aus Variante A */
+@import url("aushang_b3_hell.css");
+@import url("aushang_b4_inhalt.css");
+
+.side .lead { font-weight: 400; }
+.hook .big { font-family: "NR Text", serif; font-weight: 400; font-size: 36pt; }
+.hook .small { font-size: 7.8pt; line-height: 10.8pt; }
+.u-rent { font-family: "NR Text", serif; font-weight: 400; font-size: 12.8pt; }
+.u-name span { font-size: 7.6pt; }
+.spec dt, .spec dd { font-size: 8pt; line-height: 10.6pt; }
+.note { font-size: 7pt; }

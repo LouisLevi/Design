@@ -1,0 +1,3 @@
+/* Variante B4 dunkel = Gestaltung B3 (dunkel) + Inhalte aus Variante A */
+@import url("aushang_b3.css");
+@import url("aushang_b4_inhalt.css");

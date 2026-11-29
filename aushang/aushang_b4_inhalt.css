@@ -1,0 +1,18 @@
+/* Variante B4: Inhalte aus Variante A in der rechten Spalte von B3 (für hell und dunkel) */
+.side .lead { font-family: "NR Text", serif; font-weight: 350; font-size: 10.2pt; line-height: 14pt; color: var(--ink); text-wrap: pretty; }
+.hook { display: flex; align-items: flex-end; gap: 3mm; margin-top: 3mm; }
+.hook .big { font-family: "NR Display", serif; font-weight: 300; font-size: 38pt; line-height: 29pt; color: var(--accent); }
+.hook .small { font-size: 7.6pt; line-height: 10.5pt; color: var(--body-ink); }
+
+.units { margin-top: 2mm; border-top: 0.75pt solid var(--ink); }
+.u { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 3mm; padding: 1mm 0 0.85mm; border-bottom: 0.5pt solid var(--rule); }
+.u-name { font-family: "NR Text", serif; font-weight: 400; font-size: 9.8pt; line-height: 12pt; color: var(--ink); }
+.u-name span { display: block; font-family: "Plex", sans-serif; font-size: 7.2pt; line-height: 9.4pt; color: var(--graphite); font-feature-settings: "tnum", "lnum"; }
+.u-rent { font-family: "NR Display", serif; font-weight: 300; font-size: 13.5pt; line-height: 15pt; color: var(--accent); white-space: nowrap; }
+.note { font-size: 6.8pt; line-height: 9.5pt; color: var(--graphite); margin-top: 1.6mm; }
+
+.spec { display: grid; grid-template-columns: 16mm 1fr; margin-top: 2mm; }
+.spec dt, .spec dd { font-size: 7.8pt; line-height: 10.4pt; padding: 1.3pt 0 1.1pt; border-bottom: 0.5pt solid var(--rule); }
+.spec dt { color: var(--graphite); }
+.spec dd { color: var(--body-ink); }
+.spec dt:first-of-type, .spec dt:first-of-type + dd { border-top: 0.75pt solid var(--ink); }
