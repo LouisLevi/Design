@@ -68,7 +68,7 @@ body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); 
   border-top: 0.5pt dashed var(--graphite); }
 .strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
 .strip:last-child { border-right: 0.5pt dashed var(--graphite); }
-.strip-text { position: absolute; left: 50%; top: 16mm; width: 31mm; transform: translate(-50%, -50%) rotate(-90deg);
+.strip-text { position: absolute; left: 50%; top: 14.5mm; width: 29mm; transform: translate(-50%, -50%) rotate(-90deg);
   display: flex; flex-direction: column; gap: 0.5mm; text-align: center; white-space: nowrap; }
 .strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.2pt; line-height: 9.6pt; }
 .strip-text .tel { font-size: 9.4pt; line-height: 10.8pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
