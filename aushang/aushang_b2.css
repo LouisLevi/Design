@@ -1,0 +1,6 @@
+/* Variante B2 = Variante B mit Hintergrundkarte und niedrigerem Bildfeld (Hof- und Gartenseite vollständig) */
+@import url("aushang_b.css");
+
+.bgmap { position: absolute; left: 0; top: 0; width: 186mm; height: 235mm; display: block; }
+.hero { height: 122mm; }
+.hero-cap { top: 125mm; }

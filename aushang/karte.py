@@ -206,3 +206,58 @@ def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img
 
 if __name__ == "__main__":
     build()
+
+
+def background(w_mm, h_mm, km_w, house_at, colors, out=None, clip_id="bgclip"):
+    """Karte nur als Gestaltungselement: Straßen und Bahnlinien in gedämpften Tönen, ohne Beschriftung,
+    dazu ein kleiner Ring an der Altenbaunaer Straße. house_at: Lage des Hauses im Bild (x, y in mm).
+    colors: bg (None = transparent), minor, mid, major, motorway, rail, marker."""
+    mm_per_km = w_mm / km_w
+    kx = 111.32 * math.cos(math.radians(HOUSE[0]))
+    center = (HOUSE[0] + (house_at[1] - h_mm / 2) / mm_per_km / 110.57,
+              HOUSE[1] - (house_at[0] - w_mm / 2) / mm_per_km / kx)
+    proj = Proj(center, km_w, w_mm, h_mm)
+    # Kontrolle: Ausschnitt muss innerhalb der geladenen Daten liegen (Abfrage-Rechteck)
+    lat_half = h_mm / 2 / mm_per_km / 110.57
+    lon_half = w_mm / 2 / mm_per_km / kx
+    assert 51.262 <= center[0] - lat_half and center[0] + lat_half <= 51.326, "Ausschnitt größer als die Kartendaten (Breite)"
+    assert 9.395 <= center[1] - lon_half and center[1] + lon_half <= 9.560, "Ausschnitt größer als die Kartendaten (Länge)"
+    roads, rails = {}, []
+    for e in load():
+        t = e.get("tags", {})
+        if e["type"] != "way":
+            continue
+        g = [(p["lat"], p["lon"]) for p in e.get("geometry", [])]
+        if len(g) < 2:
+            continue
+        if t.get("highway"):
+            roads.setdefault(t["highway"].replace("_link", ""), []).append(g)
+        elif t.get("railway") in ("rail", "light_rail", "tram"):
+            rails.append(g)
+
+    def lines(gs, stroke, width):
+        if not gs:
+            return ""
+        d = " ".join(path(g, proj) for g in gs)
+        return (f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{width}" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>')
+
+    minor = sum((roads.get(k, []) for k in ("residential", "unclassified", "living_street", "pedestrian")), [])
+    mid = roads.get("tertiary", []) + roads.get("secondary", [])
+    major = roads.get("primary", []) + roads.get("trunk", [])
+    hx, hy = proj(*HOUSE)
+    c = colors
+    marker = (f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="2.1" fill="none" stroke="{c["marker"]}" stroke-width="0.35"/>'
+              f'<circle cx="{hx:.2f}" cy="{hy:.2f}" r="0.6" fill="{c["marker"]}"/>')
+    svg = (f'<svg class="bgmap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_mm} {h_mm}" width="{w_mm}mm" '
+           f'height="{h_mm}mm" aria-hidden="true"><defs><clipPath id="{clip_id}"><rect width="{w_mm}" height="{h_mm}"/>'
+           f'</clipPath></defs><g clip-path="url(#{clip_id})">'
+           + (f'<rect width="{w_mm}" height="{h_mm}" fill="{c["bg"]}"/>' if c.get("bg") else "")
+           + lines(rails, c["rail"], 0.25)
+           + lines(minor, c["minor"], 0.28) + lines(mid, c["mid"], 0.5) + lines(major, c["major"], 0.75)
+           + lines(roads.get("motorway", []), c["motorway"], 0.95)
+           + marker + "</g></svg>")
+    if out:
+        out.write_text(svg)
+    print(f"Hintergrundkarte {w_mm} × {h_mm} mm, {km_w} km breit, Haus bei {hx:.1f} / {hy:.1f} mm, {len(svg) / 1e6:.1f} MB")
+    return svg
