@@ -20,6 +20,7 @@ from build import ADDRESS, CITY, CONTACT, MOVE_IN, NB, PARKING, UNITS, eur, m2  
 
 IMG = ROOT / "img"
 NAME = "Aushang_Altenbaunaer_Strasse_26"
+QR_NAME, QR_NAME_AKK, QR_TEL = "Herr Günther", "Herrn Günther", "01792199100"
 
 # Raster: 12 Spalten auf 186 mm (Rand 12 mm), Steg 4 mm → Spalte 11,83 mm
 COL, GUT = (186 - 11 * 4) / 12, 4
@@ -32,7 +33,7 @@ def span(n):
 def prepare_images():
     """Bilder auf das Format der Bildfelder schneiden, 300 dpi bei Druckgröße."""
     IMG.mkdir(exist_ok=True)
-    h_mm = 80
+    h_mm = 72
     jobs = [  # (Quelle, Datei, Breite mm, waagerechte Lage 0…1 bzw. Pixel)
         (REPO / "renderings/aussenansichten/hochskaliert/Aussenansicht_Abend_Hof_schraeg.jpg", "haus.jpg", span(8), 0.5),
         (REPO / "renderings/fotorealistisch/auswahl/Wohnung 4 Innenansicht.jpg", "innen.jpg", span(4), 1050),
@@ -42,7 +43,7 @@ def prepare_images():
         w, h = im.size
         ratio = w_mm / h_mm
         cw, ch = (round(h * ratio), h) if w / h > ratio else (w, round(w / ratio))
-        x0 = fx if isinstance(fx, int) else round((w - cw) * fx)
+        x0 = min(fx, w - cw) if isinstance(fx, int) else round((w - cw) * fx)   # nie über den Bildrand
         y0 = (h - ch) // 2
         im = im.crop((x0, y0, x0 + cw, y0 + ch))
         px = round(w_mm / 25.4 * 300)
@@ -93,7 +94,7 @@ def html():
       <figcaption class="caption"><b>Wohnung 1. Obergeschoss.</b> Visualisierung – Einrichtung beispielhaft</figcaption></figure>
   </div>
 
-  <div class="grid" style="top:113.5mm">
+  <div class="grid" style="top:105.5mm">
     <div style="grid-column:1/7">
       <div class="rule-accent" style="width:14.5mm"></div>
       <h1 class="display title">Altenbaunaer<br>Straße 26</h1>
@@ -107,7 +108,7 @@ def html():
     </div>
   </div>
 
-  <div class="grid" style="top:168mm;align-items:start">
+  <div class="grid" style="top:160mm;align-items:start">
     <div style="grid-column:1/7">
       <div class="kicker">Die Wohnungen</div>
       <table class="overview"><thead><tr><th>Geschoss</th><th>Zimmer</th>
@@ -120,14 +121,18 @@ def html():
     </div>
   </div>
 
-  <div class="grid contact" style="top:225.5mm">
+  <div class="grid contact" style="top:217mm">
     <div style="grid-column:1/7">
       <div class="kicker">Besichtigung und Anfragen</div>
       <p class="name">{CONTACT["name"]}</p>
-    </div>
-    <div style="grid-column:8/13">
       <p class="phone num">{phone}</p>
       <p class="mail">{CONTACT["mail"]}</p>
+    </div>
+    <div class="qr" style="grid-column:8/13">
+      <img src="img/kontakt-qr.svg" alt="QR-Code: Kontakt {QR_NAME} speichern">
+      <div><div class="kicker">Kontakt speichern</div>
+        <p class="small">Scannen Sie den Code mit der Handykamera, um {QR_NAME_AKK} mit Telefonnummer
+          in Ihren Kontakten zu speichern.</p></div>
     </div>
   </div>
 
@@ -135,8 +140,22 @@ def html():
 </section></body></html>"""
 
 
+def make_qr():
+    """QR-Code mit einer Visitenkarte (vCard 3.0, UTF-8): beim Scannen bietet das Telefon an, den Kontakt
+    zu speichern. Name und Nummer wie gewünscht: „Herr Günther“, 01792199100."""
+    import segno
+    vcard = "\r\n".join(["BEGIN:VCARD", "VERSION:3.0", "N:Günther;;;Herr;", f"FN:{QR_NAME}",
+                          f"TEL;TYPE=CELL:{QR_TEL}", "END:VCARD"]) + "\r\n"
+    qr = segno.make(vcard, error="m", encoding="utf-8", micro=False)
+    qr.save(IMG / "kontakt-qr.svg", kind="svg", border=0, dark="#1b1a18", light=None, omitsize=True,
+            xmldecl=False)
+    print(f"QR-Code Version {qr.version}, {qr.symbol_size(border=0)[0]} Module, Fehlerkorrektur {qr.error}")
+    return vcard
+
+
 def main():
     prepare_images()
+    make_qr()
     (ROOT / "aushang.html").write_text(html())
     subprocess.run(["node", str(REPO / "expose" / "render.js"), "../aushang/aushang.html",
                     f"../aushang/{NAME}.pdf"], check=True)

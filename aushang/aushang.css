@@ -36,7 +36,7 @@ body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); 
 .num { font-feature-settings: "tnum", "lnum"; }
 .rule-accent { border-top: 0.75pt solid var(--accent); }
 
-figure img { display: block; width: 100%; height: 80mm; object-fit: cover; }
+figure img { display: block; width: 100%; height: 72mm; object-fit: cover; }
 
 .hook { display: flex; align-items: flex-end; gap: 3.5mm; margin-top: 4.5mm; }
 .hook .big { font-family: "NR Display", serif; font-weight: 300; font-size: 50pt; line-height: 38pt; color: var(--accent); }
@@ -60,17 +60,22 @@ table { border-collapse: collapse; width: 100%; margin-top: 2.5mm; }
 
 /* Kontakt */
 .contact { border-top: 0.75pt solid var(--ink); padding-top: 3.5mm; }
-.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 17pt; line-height: 21pt; margin-top: 1.5mm; }
-.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 25pt; line-height: 27pt; letter-spacing: -0.005em; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 15pt; line-height: 19pt; margin-top: 1.2mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 25pt; line-height: 26pt; letter-spacing: -0.005em; margin-top: 1.2mm; }
 .contact .mail { font-size: 9.5pt; line-height: 13pt; margin-top: 1mm; color: var(--body-ink); }
 
 /* Abreißstreifen: Schnittlinien gestrichelt, Text um 90° gedreht */
-.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 46mm; display: grid; grid-template-columns: repeat(8, 1fr);
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 44mm; display: grid; grid-template-columns: repeat(8, 1fr);
   border-top: 0.5pt dashed var(--graphite); }
 .strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
 .strip:last-child { border-right: 0.5pt dashed var(--graphite); }
-.strip-text { position: absolute; left: 50%; top: 20.3mm; width: 42mm; transform: translate(-50%, -50%) rotate(-90deg);
+.strip-text { position: absolute; left: 50%; top: 19.5mm; width: 42mm; transform: translate(-50%, -50%) rotate(-90deg);
   display: flex; flex-direction: column; gap: 0.6mm; text-align: center; white-space: nowrap; }
 .strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.6pt; line-height: 10pt; }
 .strip-text .tel { font-size: 9.6pt; line-height: 11pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
 .strip-text .mail { font-size: 6.2pt; line-height: 8pt; color: var(--graphite); }
+
+/* QR-Code (Kontakt speichern): Ruhezone ringsum ist das weiße Papier */
+.qr { display: flex; gap: 5mm; align-items: flex-start; }
+.qr img { width: 26mm; height: 26mm; flex: none; }
+.qr .small { margin-top: 1.5mm; max-width: 40mm; color: var(--body-ink); }
