@@ -113,7 +113,11 @@ def path(pts, proj, close=False):
     return d + ("Z" if close else "")
 
 
-def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img" / "karte.svg", bg=None):
+def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img" / "karte.svg", bg=None,
+          palette=None, places=None):
+    """palette: Farben, die COL überschreiben (z. B. für die dunkle Fassung); places: eigene Ortsliste."""
+    C = {**COL, **(palette or {})}
+    places = PLACES if places is None else places
     els = load()
     proj = Proj(center, km_w, w_mm, h_mm)
     green, water, roads, rails, trams, rivers = [], [], {}, [], [], []
@@ -164,35 +168,35 @@ def build(w_mm=107, h_mm=60, km_w=9.9, center=(51.2985, 9.4745), out=ROOT / "img
 
     hx, hy = proj(*HOUSE)
     labels = []
-    fill = bg or COL["bg"]
-    for lat, lon, text, anchor, dy in PLACES:
+    fill = bg or C["bg"]
+    for lat, lon, text, anchor, dy in places:
         x, y = proj(lat, lon)
         dx = 1.8 if anchor == "start" else -1.8
         labels.append(plate(x + dx, y + 0.9 + dy, text, 2.15, anchor, fill) +
-                      f'<circle cx="{x:.2f}" cy="{y:.2f}" r="0.75" fill="{COL["ink"]}"/>'
+                      f'<circle cx="{x:.2f}" cy="{y:.2f}" r="0.75" fill="{C["ink"]}"/>'
                       f'<text x="{x + dx:.2f}" y="{y + 0.9 + dy:.2f}" text-anchor="{anchor}" class="map-label">{text}</text>')
     # Nadel: Spitze genau auf dem Haus
     pin = (f'<g transform="translate({hx:.2f},{hy:.2f})">'
            f'<path d="M0,0 C-0.6,-2.2 -2.6,-3.4 -2.6,-5.6 A2.6,2.6 0 1 1 2.6,-5.6 C2.6,-3.4 0.6,-2.2 0,0Z" '
-           f'fill="{COL["pin"]}" stroke="#ffffff" stroke-width="0.35"/>'
+           f'fill="{C["pin"]}" stroke="{C.get("pin_edge", "#ffffff")}" stroke-width="0.35"/>'
            f'<circle cx="0" cy="-5.6" r="0.95" fill="#ffffff"/></g>'
            + plate(hx + 3.6, hy - 4.6, "Altenbaunaer Straße 26", 2.5, "start", fill) +
            f'<text x="{hx + 3.6:.2f}" y="{hy - 4.6:.2f}" class="map-label map-house">Altenbaunaer Straße 26</text>')
     km = proj.mm_per_km
     sx, sy = w_mm - 4 - km, h_mm - 3.2
-    scale = (f'<g class="map-scale"><line x1="{sx:.2f}" y1="{sy}" x2="{sx + km:.2f}" y2="{sy}" stroke="{COL["ink"]}" stroke-width="0.3"/>'
-             f'<line x1="{sx:.2f}" y1="{sy - 0.8}" x2="{sx:.2f}" y2="{sy + 0.01}" stroke="{COL["ink"]}" stroke-width="0.3"/>'
-             f'<line x1="{sx + km:.2f}" y1="{sy - 0.8}" x2="{sx + km:.2f}" y2="{sy + 0.01}" stroke="{COL["ink"]}" stroke-width="0.3"/>'
+    scale = (f'<g class="map-scale"><line x1="{sx:.2f}" y1="{sy}" x2="{sx + km:.2f}" y2="{sy}" stroke="{C["ink"]}" stroke-width="0.3"/>'
+             f'<line x1="{sx:.2f}" y1="{sy - 0.8}" x2="{sx:.2f}" y2="{sy + 0.01}" stroke="{C["ink"]}" stroke-width="0.3"/>'
+             f'<line x1="{sx + km:.2f}" y1="{sy - 0.8}" x2="{sx + km:.2f}" y2="{sy + 0.01}" stroke="{C["ink"]}" stroke-width="0.3"/>'
              f'<text x="{sx + km / 2:.2f}" y="{sy - 1.2}" text-anchor="middle" class="map-small">1 km</text></g>')
     svg = (f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_mm} {h_mm}" '
            f'width="{w_mm}mm" height="{h_mm}mm"><defs><clipPath id="mapclip"><rect width="{w_mm}" height="{h_mm}"/></clipPath></defs>'
-           f'<g clip-path="url(#mapclip)"><rect width="{w_mm}" height="{h_mm}" fill="{bg or COL["bg"]}"/>'
-           + poly(green, COL["green"]) + poly(water, COL["water"])
-           + lines(rivers, COL["water"], 0.9)
-           + lines(minor, COL["road"], 0.32) + lines(mid, COL["major"], 0.55) + lines(major, COL["major"], 0.8)
-           + lines(mways, COL["motorway"], 1.0)
-           + lines(rails, COL["rail"], 0.28)
-           + lines(trams, COL["tram"], 0.3)
+           f'<g clip-path="url(#mapclip)"><rect width="{w_mm}" height="{h_mm}" fill="{bg or C["bg"]}"/>'
+           + poly(green, C["green"]) + poly(water, C["water"])
+           + lines(rivers, C["water"], 0.9)
+           + lines(minor, C["road"], 0.32) + lines(mid, C["major"], 0.55) + lines(major, C["major"], 0.8)
+           + lines(mways, C["motorway"], 1.0)
+           + lines(rails, C["rail"], 0.28)
+           + lines(trams, C["tram"], 0.3)
            + "".join(labels) + pin + scale + "</g></svg>")
     out.parent.mkdir(exist_ok=True)
     out.write_text(svg)
