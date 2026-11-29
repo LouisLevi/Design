@@ -1,0 +1,72 @@
+/* Aushang Variante D: großes Titelbild, Karte und Luftansicht; 12 mm Rand ringsum */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #1b1a18;
+  --body-ink: #2b2926;
+  --graphite: #67625b;
+  --rule: #d9d3c9;
+  --accent: #7a5840;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); font-size: 9pt; line-height: 13pt; font-kerning: normal; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 0 0 0.3mm #d4cfc7; } }
+.grid { position: absolute; left: 12mm; right: 12mm; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
+
+.kicker { font-size: 7.4pt; line-height: 11pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); }
+.kicker.top { font-size: 8.6pt; line-height: 12pt; letter-spacing: 0.18em; color: var(--ink); }
+.display { font-family: "NR Display", serif; font-weight: 300; }
+.num { font-feature-settings: "tnum", "lnum"; }
+.caption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); margin-top: 1.6mm; }
+.caption b { font-weight: 500; color: var(--ink); }
+
+.hero { display: block; width: 186mm; height: 100mm; object-fit: cover; }
+
+.title { font-size: 32pt; line-height: 34pt; letter-spacing: -0.015em; white-space: nowrap; }
+.lead { font-family: "NR Text", serif; font-weight: 350; font-size: 11.5pt; line-height: 16pt; margin-top: 2.5mm; max-width: 118mm; }
+.facts { border-collapse: collapse; width: 100%; margin-top: 1mm; }
+.facts td { font-size: 8pt; line-height: 11pt; padding: 1.9pt 0 1.7pt; border-bottom: 0.5pt solid var(--rule); vertical-align: baseline; }
+.facts tr:first-child td { border-top: 0.75pt solid var(--ink); }
+.facts td:first-child { color: var(--graphite); padding-right: 3mm; white-space: nowrap; }
+.facts td:last-child { text-align: right; font-feature-settings: "tnum", "lnum"; }
+
+/* Karte (eingebettetes SVG, Einheiten in mm) */
+.map { display: block; }
+/* ohne Kontur: konturierte Schrift würde Chromium als Type-3-Schrift ins PDF schreiben */
+.map-label { font-family: "Plex", sans-serif; font-size: 2.15px; font-weight: 500; letter-spacing: 0.1px; fill: var(--ink); }
+.map-house { font-size: 2.5px; }
+.map-small { font-family: "Plex", sans-serif; font-size: 1.8px; fill: var(--graphite); }
+
+/* Luftansicht freigestellt auf Weiß */
+.aerial { height: 57mm; display: flex; align-items: center; justify-content: center; }
+.aerial img { max-width: 100%; max-height: 100%; display: block; }
+
+/* Kontakt */
+.contact { border-top: 0.75pt solid var(--ink); padding-top: 3.5mm; align-items: start; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 15pt; line-height: 19pt; margin-top: 1.2mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 27pt; line-height: 28pt; letter-spacing: -0.005em; }
+.contact .mail { font-size: 8.8pt; line-height: 12pt; margin-top: 1mm; color: var(--body-ink); }
+.qr { display: flex; justify-content: flex-end; align-items: flex-end; gap: 3mm; }
+.qr img { display: block; width: 22mm; height: 22mm; flex: none; }
+.qr figcaption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); text-align: right; }
+
+/* Abreißstreifen */
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 37mm; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-top: 0.5pt dashed var(--graphite); }
+.strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
+.strip:last-child { border-right: 0.5pt dashed var(--graphite); }
+.strip-text { position: absolute; left: 50%; top: 17mm; width: 32mm; transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex; flex-direction: column; gap: 0.5mm; text-align: center; white-space: nowrap; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.2pt; line-height: 9.6pt; }
+.strip-text .tel { font-size: 9.4pt; line-height: 10.8pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
+.strip-text .mail { font-size: 7pt; line-height: 8.4pt; color: var(--graphite); }
