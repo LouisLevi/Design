@@ -1,0 +1,78 @@
+/* Aushang Variante C: hell, große „5“ in Holzton, Bildreihe; 12 mm Rand ringsum */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+@page { size: A4; margin: 0; }
+
+:root {
+  --ink: #1b1a18;
+  --body-ink: #2b2926;
+  --graphite: #67625b;
+  --rule: #d9d3c9;
+  --accent: #7a5840;
+  --wood: #a7805c;   /* heller Holzton der großen Ziffer */
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #e9e6e1; font-family: "Plex", sans-serif; color: var(--ink); font-size: 9pt; line-height: 13pt; font-kerning: normal; }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; background: var(--paper); margin: 0 auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 0 0 0.3mm #d4cfc7; } }
+.grid { position: absolute; left: 12mm; right: 12mm; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
+
+.kicker { font-size: 7.4pt; line-height: 11pt; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--graphite); }
+.kicker.top { font-size: 8.6pt; line-height: 12pt; letter-spacing: 0.18em; color: var(--ink); }
+.display { font-family: "NR Display", serif; font-weight: 300; }
+.num { font-feature-settings: "tnum", "lnum"; }
+.small { font-size: 7.2pt; line-height: 10pt; color: var(--graphite); }
+.caption { font-size: 6.6pt; line-height: 9pt; color: var(--graphite); margin-top: 1.6mm; }
+.caption b { font-weight: 500; color: var(--ink); }
+
+/* Blickfang: große Ziffer, daneben Titel und Kerndaten, unten bündig */
+.five { position: relative; height: 72mm; color: var(--wood); }
+.five span { position: absolute; left: -7mm; bottom: var(--five-bottom, -21.7mm); font-family: "NR Display", serif; font-weight: 300;
+  font-size: var(--five-size, 259pt); line-height: 1; letter-spacing: -0.04em; }
+.head { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 1.2mm; }
+.head h1 { font-size: 44pt; line-height: 44pt; letter-spacing: -0.02em; }
+.head .lead { font-family: "NR Text", serif; font-weight: 350; font-size: 12.5pt; line-height: 17pt; margin-top: 5mm; }
+.head .facts { margin-top: 4mm; padding-top: 3mm; border-top: 0.75pt solid var(--ink); font-size: 9pt; line-height: 12pt;
+  font-weight: 500; letter-spacing: 0.02em; color: var(--body-ink); }
+.head .facts i { display: inline-block; width: 0.5pt; height: 9pt; background: var(--graphite); margin: 0 3.2mm; vertical-align: -1.2pt; }
+
+/* Bildreihe */
+.band figure img { display: block; width: 100%; height: 56mm; object-fit: cover; }
+
+/* Wohnungen als Liste: Fläche groß, Lage, Miete groß */
+.units { margin-top: 2.5mm; border-top: 0.75pt solid var(--ink); }
+.u { display: grid; grid-template-columns: 26mm 1fr auto; align-items: baseline; padding: 1.1mm 0 0.9mm; border-bottom: 0.5pt solid var(--rule); }
+.u .a, .u .p { font-family: "NR Display", serif; font-weight: 300; font-size: 14pt; line-height: 16pt; }
+.u .p { color: var(--accent); text-align: right; }
+.u .w { font-size: 8pt; line-height: 11pt; color: var(--body-ink); }
+.u .w span { color: var(--graphite); margin-left: 2.5mm; }
+
+.body { font-size: 8.4pt; line-height: 12.8pt; color: var(--body-ink); margin-top: 2.5mm; text-wrap: pretty;
+  border-top: 0.75pt solid var(--ink); padding-top: 2.2mm; }
+
+/* Kontakt */
+.contact { border-top: 0.75pt solid var(--ink); padding-top: 3.5mm; align-items: start; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 15pt; line-height: 19pt; margin-top: 1.2mm; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 27pt; line-height: 28pt; letter-spacing: -0.005em; }
+.contact .mail { font-size: 8.8pt; line-height: 12pt; margin-top: 1mm; color: var(--body-ink); }
+.qr { display: flex; justify-content: flex-end; align-items: flex-end; gap: 3mm; }
+.qr img { display: block; width: 25mm; height: 25mm; flex: none; }
+.qr figcaption { width: 25mm; font-size: 6.6pt; line-height: 9pt; color: var(--graphite); text-align: right; }
+
+/* Abreißstreifen */
+.strips { position: absolute; left: 12mm; right: 12mm; bottom: 0; height: 42mm; display: grid; grid-template-columns: repeat(8, 1fr);
+  border-top: 0.5pt dashed var(--graphite); }
+.strip { position: relative; border-left: 0.5pt dashed var(--graphite); }
+.strip:last-child { border-right: 0.5pt dashed var(--graphite); }
+.strip-text { position: absolute; left: 50%; top: 18.5mm; width: 40mm; transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex; flex-direction: column; gap: 0.6mm; text-align: center; white-space: nowrap; }
+.strip-text b { font-family: "NR Text", serif; font-weight: 400; font-size: 8.6pt; line-height: 10pt; }
+.strip-text .tel { font-size: 9.6pt; line-height: 11pt; font-weight: 500; font-feature-settings: "tnum", "lnum"; }
+.strip-text .mail { font-size: 6.2pt; line-height: 8pt; color: var(--graphite); }
