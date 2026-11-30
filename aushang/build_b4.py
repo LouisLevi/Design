@@ -29,6 +29,7 @@ B3H = _load("aushang_b3_hell", "build_b3_hell.py")
 A = B3.A
 NB, m2, eur = A.NB, A.m2, A.eur
 NAME = "Aushang_Altenbaunaer_Strasse_26_Variante_B4"
+MOVE_IN = "März 2027"   # bezugsbereit ab (für B4 geändert; Exposé und frühere Varianten: Januar 2027)
 THEMES = {  # Thema: (Kartenfarben, Stylesheet von B3, eigenes Stylesheet)
     "dunkel": (B3.B2.COLORS, "aushang_b3.css", "aushang_b4.css"),
     "hell": (B3H.COLORS, "aushang_b3_hell.css", "aushang_b4_hell.css"),
@@ -83,7 +84,8 @@ def html(theme):
     page, n = re.subn(r'      <div class="figs">.*?(?=    </div>\n\n    <div class="contact">)', content(), page, flags=re.S)
     assert n == 1, "rechte Spalte nicht gefunden"
     for old, new in [(f'href="aushang_b3.css"', f'href="{css_b4}"'),
-                     ("– Variante B3</title>", f"– Variante B4 {theme}</title>")]:
+                     ("– Variante B3</title>", f"– Variante B4 {theme}</title>"),
+                     ("Erstbezug im Neubau · ab Januar 2027", f"Erstbezug im Neubau · ab {MOVE_IN}")]:
         assert page.count(old) == 1, old
         page = page.replace(old, new)
     return page
