@@ -13,7 +13,7 @@ ROOT = Path(__file__).parent
 PLANS = json.loads((ROOT / "assets" / "plans" / "plans.json").read_text())
 ADDRESS = "Altenbaunaer Straße 26"
 CITY = "34134 Kassel-Niederzwehren"
-MOVE_IN = "Januar 2027"
+MOVE_IN = "März 2027"
 CONTACT = {"name": "Carsten Günther", "phone": "0179 2199 100", "tel": "+491792199100",
            "mail": "buero@planungsbuero-guenther.de"}
 PARKING = "60,00"  # Stellplatz je Monat
