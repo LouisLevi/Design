@@ -16,3 +16,5 @@
 .spec dt { color: var(--graphite); }
 .spec dd { color: var(--body-ink); }
 .spec dt:first-of-type, .spec dt:first-of-type + dd { border-top: 0.75pt solid var(--ink); }
+.u-rent span { display: block; text-align: right; font-family: "Plex", sans-serif; font-weight: 400; font-size: 7.2pt; line-height: 9.4pt;
+  letter-spacing: 0; color: var(--graphite); font-feature-settings: "tnum", "lnum"; }

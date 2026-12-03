@@ -48,7 +48,7 @@ def content():
     rows = "".join(
         f'<div class="u"><div class="u-name">{label(u)}'
         f'<span>{"1 Zimmer" if u["n"] == 6 else "2 Zimmer"} · {m2(u["area"])}</span></div>'
-        f'<div class="u-rent num">{eur(u["rent"])}</div></div>' for u in units)
+        f'<div class="u-rent num">{eur(u["rent"])}<span>+ {eur(u["nk"])} NK</span></div></div>' for u in units)
     feats = [
         ("Küche", "Neue Einbauküche mit allen Geräten"),
         ("Bad", "Bodengleiche Dusche, Handtuchheizkörper"),
@@ -70,7 +70,7 @@ def content():
         '      <div>\n'
         '        <div class="kicker accent">Die Wohnungen</div>\n'
         f'        <div class="units">{rows}</div>\n'
-        '        <p class="note">Kaltmieten zzgl. Nebenkosten, Kaution drei Kaltmieten. Flächen laut Planung.</p>\n'
+        '        <p class="note">Kaltmiete und monatliche Nebenkosten (NK). Kaution drei Kaltmieten. Flächen laut Planung.</p>\n'
         '      </div>\n'
         '      <div>\n'
         '        <div class="kicker accent">Ausstattung</div>\n'

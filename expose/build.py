@@ -53,7 +53,7 @@ def deposit(rent, months=3):
 
 UNITS = [
     {
-        "n": 1, "label": "Erdgeschoss", "floor": "Erdgeschoss", "floor_short": "EG", "area": "53,03", "rent": "795,45", "sqm": "15,00", "outdoor": None,
+        "n": 1, "label": "Erdgeschoss", "floor": "Erdgeschoss", "floor_short": "EG", "area": "53,03", "rent": "795,45", "nk": "125,00", "sqm": "15,00", "outdoor": None,
         "lead": "Zwei Zimmer auf 53,03" + NB + "m²",
         "text": [
             "Der Wohn-, Koch- und Essbereich ist mit 29,70" + NB + "m² der größte Raum der Wohnung "
@@ -68,7 +68,7 @@ UNITS = [
         "plans": ["w1"], "luft_h": 125,
     },
     {
-        "n": 2, "label": "Erdgeschoss in Richtung Garten", "floor": "Erdgeschoss", "floor_short": "EG", "area": "65,04", "rent": "995,00", "sqm": "15,30", "outdoor": None,
+        "n": 2, "label": "Erdgeschoss in Richtung Garten", "floor": "Erdgeschoss", "floor_short": "EG", "area": "65,04", "rent": "995,00", "nk": "145,00", "sqm": "15,30", "outdoor": None,
         "lead": "Zwei Zimmer auf 65,04" + NB + "m²",
         "text": [
             "Die größte der Zweizimmerwohnungen im Haus. Wohnen, Kochen und Essen teilen sich einen offenen "
@@ -83,7 +83,7 @@ UNITS = [
         "plans": ["w2"], "luft_h": 118,
     },
     {
-        "n": 4, "label": "1. Obergeschoss", "floor": "1. Obergeschoss", "floor_short": "1. OG", "area": "49,00", "rent": "784,00", "sqm": "16,00", "outdoor": None,
+        "n": 4, "label": "1. Obergeschoss", "floor": "1. Obergeschoss", "floor_short": "1. OG", "area": "49,00", "rent": "784,00", "nk": "110,00", "sqm": "16,00", "outdoor": None,
         "lead": "Zwei Zimmer auf 49,00" + NB + "m²",
         "text": [
             "Der Eingang führt direkt in den Wohn-, Koch- und Essbereich mit 33,33" + NB + "m² und Fenstern "
@@ -97,7 +97,7 @@ UNITS = [
         "plans": ["w4"], "luft_h": 125,
     },
     {
-        "n": 5, "label": "2. Obergeschoss", "floor": "2. Obergeschoss", "floor_short": "2. OG", "area": "44,70", "rent": "715,20", "sqm": "16,00", "outdoor": ("Terrasse", "4,17"),
+        "n": 5, "label": "2. Obergeschoss", "floor": "2. Obergeschoss", "floor_short": "2. OG", "area": "44,70", "rent": "715,20", "nk": "100,00", "sqm": "16,00", "outdoor": ("Terrasse", "4,17"),
         "lead": "Zwei Zimmer und Terrasse, 44,70" + NB + "m²",
         "text": [
             "Der Wohn-, Koch- und Essbereich mit 26,48" + NB + "m² öffnet sich zur vorgelagerten Terrasse.",
@@ -111,7 +111,7 @@ UNITS = [
         "plans": ["w5"], "luft_h": 125,
     },
     {
-        "n": 6, "label": "Untergeschoss", "floor": "Untergeschoss", "floor_short": "UG", "area": "33,24", "rent": "595,00", "sqm": None, "outdoor": None,
+        "n": 6, "label": "Untergeschoss", "floor": "Untergeschoss", "floor_short": "UG", "area": "33,24", "rent": "595,00", "nk": "75,00", "sqm": None, "outdoor": None,
         "lead": "Einzimmerwohnung, 33,24" + NB + "m²",
         "text": [
             "Wohnen, Essen und Schlafen teilen sich einen Raum mit 20,76" + NB + "m² und zwei Fenstern "
@@ -226,11 +226,11 @@ def build(variant="hell"):
 
     # 3 — Auf einen Blick
     parking_row = (f'<tr><td class="unit">Stellplätze</td><td>4 Stellplätze zu vermieten, mit Wallbox für E-Autos möglich</td><td>–</td>'
-                   f'<td class="r">–</td><td class="r num">{eur(PARKING)}</td><td></td></tr>')
+                   f'<td class="r">–</td><td class="r num">{eur(PARKING)}</td><td class="r">–</td><td></td></tr>')
     rows = "".join(
         f'<tr><td class="unit">{u["label"]}</td><td>{u["split"]}</td>'
         f'<td>{(u["outdoor"][0] + " " + m2(u["outdoor"][1])) if u["outdoor"] else "–"}</td>'
-        f'<td class="r num">{m2(u["area"])}</td><td class="r num">{eur(u["rent"])}</td>'
+        f'<td class="r num">{m2(u["area"])}</td><td class="r num">{eur(u["rent"])}</td><td class="r num">{eur(u["nk"])}</td>'
         f'<td class="r num" style="color:var(--graphite)">{unit_pages[u["n"]]:02d}</td></tr>' for u in UNITS)
     d.add("", content=(
         '<div class="kicker" style="grid-column:1/13">Das Haus</div>'
@@ -250,6 +250,7 @@ def build(variant="hell"):
             ("Wohnflächen", f"33,24 – 65,04{NB}m²"),
             ("Kaltmieten", f"595,00 – 995,00{NB}€"),
             ("Kaltmiete je m²", f"ab 15,00{NB}€"),
+            ("Nebenkosten", f"75,00 – 145,00{NB}€ im Monat"),
             ("Heizung", "Luft-Wasser-Wärmepumpe"),
             ("Wärmeverteilung", "Fußbodenheizung"),
             ("Strom", "Photovoltaik mit Speicher"),
@@ -259,11 +260,12 @@ def build(variant="hell"):
         bottom=(
         '<div class="kicker" style="grid-column:1/13">Die Wohnungen</div>'
         '<table class="overview" style="grid-column:1/13;margin-top:3mm"><thead><tr>'
-        '<th style="width:38mm">Wohnung</th><th>Aufteilung</th><th style="width:30mm">Freifläche</th>'
-        '<th class="r" style="width:22mm">Wohnfläche</th><th class="r" style="width:22mm">Kaltmiete</th>'
-        f'<th class="r" style="width:12mm">Seite</th></tr></thead><tbody>{rows}{parking_row}</tbody></table>'
+        '<th style="width:35mm">Wohnung</th><th>Aufteilung</th><th style="width:27.5mm">Freifläche</th>'
+        '<th class="r" style="width:21mm">Wohnfläche</th><th class="r" style="width:20mm">Kaltmiete</th>'
+        '<th class="r" style="width:22mm">Nebenkosten</th>'
+        f'<th class="r" style="width:10mm">Seite</th></tr></thead><tbody>{rows}{parking_row}</tbody></table>'
         '<p class="small" style="grid-column:1/9;margin-top:4mm">Flächen laut Planung, die Terrasse der '
-        'Wohnung 2. Obergeschoss ist in der Wohnfläche enthalten. Kaltmieten zuzüglich Nebenkosten.</p>'))
+        'Wohnung 2. Obergeschoss ist in der Wohnfläche enthalten. Kaltmieten zuzüglich der angegebenen Nebenkosten im Monat.</p>'))
 
     # 4 — Ausstattung
     feats = [('Küche', 'Neue Einbauküche mit Backofen, Cerankochfeld, großem Kühlschrank, Geschirrspülmaschine und Abzugshaube'), ('Bad', 'Bodengleiche Dusche, Handtuchheizkörper, 6 Steckdosen über der Ablage'), ('Heizung', 'Fußbodenheizung mit Einzelraumsteuerung in allen Räumen, Wohnungsstation mit Ablesemöglichkeit zur Kostenminimierung'), ('Fenster', 'Dreifachverglasung, elektrische Rollläden, außenliegende Jalousien, einzeln steuerbar'), ('Netz', 'Glasfaser-Internet, WLAN in jedem Raum, mehrere LAN-Anschlüsse pro Raum'), ('Elektro', 'Zeitgemäße Unterverteilung, überdurchschnittlich viele Steckdosen')]
@@ -355,6 +357,7 @@ def build(variant="hell"):
                 f'<div style="padding-top:5mm">' + facts([
                     ("Wohnfläche", m2(u["area"]), True),
                     ("Kaltmiete", eur(u["rent"]), True),
+                    ("Nebenkosten", eur(u["nk"])),
                 ] + ([("Freifläche", outdoor)] if u["outdoor"] else []) + [
                     ("Geschoss", u["floor"]),
                     ("Bezugsfrei ab", MOVE_IN),
@@ -374,16 +377,16 @@ def build(variant="hell"):
     cond_rows = "".join(
         f'<tr><td class="unit">{u["label"]}</td>'
         f'<td class="r num">{m2(u["area"])}</td><td class="r num">{eur(u["rent"])}</td>'
-        f'<td class="r num">{deposit(u["rent"])}</td></tr>' for u in UNITS)
+        f'<td class="r num">{eur(u["nk"])}</td><td class="r num">{deposit(u["rent"])}</td></tr>' for u in UNITS)
     cond_rows += (f'<tr><td class="unit">Stellplatz, mit Wallbox möglich (4 verfügbar)</td><td class="r">–</td>'
-                  f'<td class="r num">{eur(PARKING)}</td><td class="r">–</td></tr>')
+                  f'<td class="r num">{eur(PARKING)}</td><td class="r">–</td><td class="r">–</td></tr>')
     scale = "".join(f'<i class="{"on" if c == EFFICIENCY else ""}">{c}</i>'
                     for c in ["A+", "A", "B", "C", "D", "E", "F", "G", "H"])
     d.add("", content=(
         '<div class="kicker" style="grid-column:1/13">Konditionen und Kontakt</div>'
         '<h1 class="display" style="grid-column:1/8;margin-top:6mm">Konditionen</h1>'
         '<table class="overview" style="grid-column:1/13;margin-top:10mm"><thead><tr>'
-        '<th>Wohnung</th><th class="r">Wohnfläche</th><th class="r">Kaltmiete</th>'
+        '<th>Wohnung</th><th class="r">Wohnfläche</th><th class="r">Kaltmiete</th><th class="r">Nebenkosten</th>'
         '<th class="r">Kaution (3 Kaltmieten)</th></tr></thead>'
         f'<tbody>{cond_rows}</tbody></table>'
         '<div style="grid-column:1/6;margin-top:14mm">'
@@ -391,7 +394,7 @@ def build(variant="hell"):
             ("Objekt", f"{ADDRESS},<br>{CITY}"),
             ("Bezugsfrei ab", f"{MOVE_IN}, Erstbezug"),
             ("Kaution", "drei Kaltmieten"),
-            ("Nebenkosten", "auf Anfrage"),
+            ("Nebenkosten", "monatlich, siehe Tabelle"),
             ("Stellplätze", f"4, mit Wallbox möglich, je {PARKING}{NB}€ im Monat"),
         ]) + '</div>'
         '<div style="grid-column:7/13;margin-top:14mm">'
