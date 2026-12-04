@@ -18,3 +18,11 @@
 .spec dt:first-of-type, .spec dt:first-of-type + dd { border-top: 0.75pt solid var(--ink); }
 .u-rent span { display: block; text-align: right; font-family: "Plex", sans-serif; font-weight: 400; font-size: 7.2pt; line-height: 9.4pt;
   letter-spacing: 0; color: var(--graphite); font-feature-settings: "tnum", "lnum"; }
+
+/* randabfallend: Seite in der Flächenfarbe, Karte über die ganze Seite, Bild bis an den linken Blattrand,
+   Abreißstreifen auf der Fläche (Schrift und Schnittlinien in den Farben der Fläche) */
+.page { background: var(--panel); }
+.panel { background: transparent; }
+.page > .bgmap { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; display: block; }
+.hero { left: -12mm; width: 110mm; }
+.strips { --print-ink: var(--ink); --print-graphite: var(--graphite); }

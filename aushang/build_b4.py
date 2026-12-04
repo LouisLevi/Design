@@ -78,9 +78,37 @@ def content():
         '      </div>\n')
 
 
+PAGE = (210, 297)          # randabfallend: Fläche und Karte über die ganze A4-Seite
+PANEL_AT = (12, 12)        # Lage des Inhaltsbereichs (wie bisher) auf der Seite
+HERO = (110, 140)          # Bild bis an den linken Blattrand (12 mm mehr als in B3)
+
+
+def prepare_image():
+    """Straßenseite mit Hauseingang auf 110 × 140 mm (mittig beschnitten), eigene Datei für B4."""
+    from PIL import Image
+    im = Image.open(REPO / "renderings/aussenansichten/hochskaliert/Aussenansicht_Abend_Strasse_frontal.jpg").convert("RGB")
+    w, h = im.size
+    ratio = HERO[0] / HERO[1]
+    cw, ch = (w, round(w / ratio)) if w / h < ratio else (round(h * ratio), h)
+    x0, y0 = (w - cw) // 2, (h - ch) // 2
+    im = im.crop((x0, y0, x0 + cw, y0 + ch)).resize((round(HERO[0] / 25.4 * 300), round(HERO[1] / 25.4 * 300)), Image.LANCZOS)
+    im.save(A.IMG / "b4-haus.jpg", quality=92, subsampling=0)
+    print(f"b4-haus.jpg: Ausschnitt {cw}×{ch} von {w}×{h} px, {im.width}×{im.height} px für {HERO[0]} × {HERO[1]} mm")
+
+
 def html(theme):
     colors, css_b3, css_b4 = THEMES[theme]
     page = B3.html(house_at=HOUSE_AT, colors=colors)
+    # Karte der Fläche entfernen und über die ganze Seite legen (gleicher Maßstab, Ring an derselben Stelle)
+    page, n = re.subn(r'<svg class="bgmap".*?</svg>', "", page, count=1, flags=re.S)
+    assert n == 1, "Hintergrundkarte nicht gefunden"
+    km_w = 5.1 * PAGE[0] / B3.PANEL[0]
+    full = B3.KARTE.background(*PAGE, km_w=round(km_w, 4), colors=colors,
+                               house_at=(HOUSE_AT[0] + PANEL_AT[0], HOUSE_AT[1] + PANEL_AT[1]))
+    assert page.count('<section class="page">') == 1
+    page = page.replace('<section class="page">', '<section class="page">' + full)
+    assert page.count('src="img/b3-haus.jpg"') == 1
+    page = page.replace('src="img/b3-haus.jpg"', 'src="img/b4-haus.jpg"')
     page, n = re.subn(r'      <div class="figs">.*?(?=    </div>\n\n    <div class="contact">)', content(), page, flags=re.S)
     assert n == 1, "rechte Spalte nicht gefunden"
     for old, new in [(f'href="aushang_b3.css"', f'href="{css_b4}"'),
@@ -93,7 +121,7 @@ def html(theme):
 
 def main():
     import pymupdf
-    B3.prepare_image()
+    prepare_image()
     A.make_qr()
     for theme in THEMES:
         page = f"aushang_b4_{theme}.html"
