@@ -53,7 +53,7 @@ def deposit(rent, months=3):
 
 UNITS = [
     {
-        "n": 1, "label": "Erdgeschoss", "floor": "Erdgeschoss", "floor_short": "EG", "area": "53,03", "rent": "795,45", "nk": "125,00", "sqm": "15,00", "outdoor": None,
+        "n": 1, "label": "Erdgeschoss", "floor": "Erdgeschoss", "floor_short": "EG", "area": "53,03", "rent": "795,00", "nk": "125,00", "sqm": "14,99", "outdoor": None,
         "lead": "Zwei Zimmer auf 53,03" + NB + "m²",
         "text": [
             "Der Wohn-, Koch- und Essbereich ist mit 29,70" + NB + "m² der größte Raum der Wohnung "
@@ -97,7 +97,7 @@ UNITS = [
         "plans": ["w4"], "luft_h": 125,
     },
     {
-        "n": 5, "label": "2. Obergeschoss", "floor": "2. Obergeschoss", "floor_short": "2. OG", "area": "44,70", "rent": "715,20", "nk": "100,00", "sqm": "16,00", "outdoor": ("Terrasse", "4,17"),
+        "n": 5, "label": "2. Obergeschoss", "floor": "2. Obergeschoss", "floor_short": "2. OG", "area": "44,70", "rent": "715,00", "nk": "100,00", "sqm": "16,00", "outdoor": ("Terrasse", "4,17"),
         "lead": "Zwei Zimmer und Terrasse, 44,70" + NB + "m²",
         "text": [
             "Der Wohn-, Koch- und Essbereich mit 26,48" + NB + "m² öffnet sich zur vorgelagerten Terrasse.",
@@ -249,7 +249,7 @@ def build(variant="hell"):
             ("Mietwohnungen", "Untergeschoss bis 2. OG"),
             ("Wohnflächen", f"33,24 – 65,04{NB}m²"),
             ("Kaltmieten", f"595,00 – 995,00{NB}€"),
-            ("Kaltmiete je m²", f"ab 15,00{NB}€"),
+            ("Kaltmiete je m²", f"ab ca. 15,00{NB}€"),   # 795,00 € / 53,03 m² = 14,99 €
             ("Nebenkosten", f"75,00 – 145,00{NB}€ im Monat"),
             ("Heizung", "Luft-Wasser-Wärmepumpe"),
             ("Wärmeverteilung", "Fußbodenheizung"),
