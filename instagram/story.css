@@ -1,0 +1,23 @@
+/* Instagram-Story 1080 × 1920 px; Grundlagen aus karussell.css */
+.story { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: var(--bg); margin: 40px auto; }
+.story .bgmap { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+.story-img { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px; object-fit: cover; object-position: 50% 30%; }
+.story-shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1240px; background:
+  linear-gradient(to bottom, rgba(22, 21, 19, 0.55) 0, rgba(22, 21, 19, 0) 300px),
+  linear-gradient(to top, #161513 0, rgba(22, 21, 19, 0.9) 330px, rgba(22, 21, 19, 0.6) 520px, rgba(22, 21, 19, 0) 760px); }
+/* Karte unter dem Foto weich einblenden (keine harte Kante) */
+.story-fade { position: absolute; left: 0; top: 1238px; width: 1080px; height: 300px;
+  background: linear-gradient(to bottom, #161513 0, rgba(22, 21, 19, 0) 100%); }
+.story-top { position: absolute; top: 250px; left: var(--m); color: rgba(255, 255, 255, 0.92); }
+.story-text { position: absolute; left: var(--m); right: var(--m); top: 806px; }
+.story-text .accent-rule { width: 72px; border-top: 2px solid #d6b38c; }
+.story-text .kicker.accent { margin-top: 26px; font-size: 28px; }
+.story-text h1 { font-size: 142px; line-height: 136px; margin-top: 16px; color: #fff; }
+.story-address { font-family: "NR Text", serif; font-weight: 350; font-size: 40px; line-height: 52px; margin-top: 26px; color: var(--body); }
+.story-facts { display: flex; margin-top: 44px; padding-top: 26px; border-top: 1.5px solid var(--ink);
+  font-family: "NR Display", serif; font-weight: 300; font-size: 50px; line-height: 60px; color: var(--accent); }
+.story-facts span + span::before { content: ""; display: inline-block; width: 1.5px; height: 44px; background: var(--rule); margin: 0 26px; vertical-align: -4px; }
+.story-feat { font-size: 28px; line-height: 38px; color: var(--body); margin-top: 20px; }
+.story-contact { margin-top: 46px; }
+.story-contact .phone { font-size: 96px; line-height: 100px; margin-top: 10px; color: var(--ink); letter-spacing: -0.01em; }
+.story-cap { position: absolute; right: var(--m); top: 262px; color: rgba(255, 255, 255, 0.8); }
