@@ -1,0 +1,114 @@
+/* Instagram-Karussell zum Exposé: 4:5-Hochformat, 1080 × 1350 px je Bild, Farben und Schriften der
+   dunklen Exposé-Variante und des schwarzen Aushangs */
+@font-face { font-family: "NR Display"; src: url("../expose/assets/fonts/NewsreaderDisplay-Light.ttf") format("truetype"); font-weight: 300; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Book.ttf") format("truetype"); font-weight: 350; }
+@font-face { font-family: "NR Text"; src: url("../expose/assets/fonts/NewsreaderText-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("../expose/assets/fonts/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; }
+
+:root {
+  --bg: #161513;
+  --ink: #ece6dc;
+  --body: #d3ccc1;
+  --graphite: #a39c92;
+  --rule: #3b3732;
+  --accent: #c9a27a;
+  --m: 80px;   /* Rand links und rechts */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0d0c0b; font-family: "Plex", sans-serif; color: var(--ink); font-kerning: normal; }
+.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--bg); margin: 40px auto; }
+img { display: block; }
+
+/* Typografie */
+.kicker { font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--graphite); }
+.kicker.accent { color: var(--accent); }
+.display { font-family: "NR Display", serif; font-weight: 300; letter-spacing: -0.02em; }
+.serif { font-family: "NR Text", serif; font-weight: 350; }
+.num { font-feature-settings: "tnum", "lnum"; }
+.caption { font-size: 20px; line-height: 28px; color: var(--graphite); }
+.caption b { font-weight: 500; color: var(--ink); }
+.rule { border-top: 1.5px solid var(--ink); }
+.bgmap { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+
+/* 1 Titel */
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cover-shade { position: absolute; inset: 0; background:
+  linear-gradient(to bottom, rgba(14, 12, 10, 0.45) 0, rgba(14, 12, 10, 0) 220px),
+  linear-gradient(to top, rgba(14, 12, 10, 0.92) 0, rgba(14, 12, 10, 0.72) 330px, rgba(14, 12, 10, 0) 640px); }
+.cover-top { position: absolute; top: 64px; left: var(--m); right: var(--m); display: flex; justify-content: space-between; color: rgba(255, 255, 255, 0.9); }
+.cover-text { position: absolute; left: var(--m); right: var(--m); bottom: 76px; color: #fff; }
+.cover-text .accent-rule { width: 72px; border-top: 2px solid #d6b38c; }
+.cover-text .kicker { color: #e2c39f; margin-top: 26px; }
+.cover-text h1 { font-size: 132px; line-height: 128px; margin-top: 18px; color: #fff; }
+.cover-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 34px; padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4); font-family: "NR Text", serif; font-weight: 350; font-size: 34px; line-height: 44px; }
+
+/* 2 Das Haus */
+.hof { width: 1080px; height: 810px; object-fit: cover; }
+.under { position: absolute; left: var(--m); right: var(--m); }
+.lead { font-family: "NR Text", serif; font-weight: 350; font-size: 42px; line-height: 56px; color: var(--ink); text-wrap: pretty; }
+.factline { display: flex; gap: 0; margin-top: 34px; padding-top: 22px; border-top: 1.5px solid var(--ink); font-size: 26px; line-height: 34px; color: var(--body); }
+.factline span + span::before { content: ""; display: inline-block; width: 1.5px; height: 26px; background: var(--rule); margin: 0 22px; vertical-align: -4px; }
+.factline b { font-weight: 500; color: var(--accent); }
+
+/* 3 Die Wohnungen */
+.list-head { position: absolute; top: 84px; left: var(--m); right: var(--m); }
+.list-head h2 { font-size: 104px; line-height: 104px; margin-top: 14px; }
+.units { position: absolute; left: var(--m); right: var(--m); top: 330px; border-top: 1.5px solid var(--ink); }
+.u { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 36px 0 34px; border-bottom: 1px solid var(--rule); }
+.u-name { font-family: "NR Text", serif; font-weight: 400; font-size: 40px; line-height: 50px; }
+.u-name span { display: block; font-family: "Plex", sans-serif; font-size: 25px; line-height: 34px; color: var(--graphite); margin-top: 4px; font-feature-settings: "tnum", "lnum"; }
+.u-rent { text-align: right; font-family: "NR Display", serif; font-weight: 300; font-size: 58px; line-height: 60px; color: var(--accent); font-feature-settings: "tnum", "lnum"; }
+.u-rent span { display: block; font-family: "Plex", sans-serif; font-weight: 400; font-size: 24px; line-height: 32px; color: var(--graphite); margin-top: 4px; }
+.list-note { position: absolute; left: var(--m); right: var(--m); bottom: 72px; font-size: 22px; line-height: 32px; color: var(--graphite); }
+
+/* 4 Ausstattung */
+.top-img { width: 1080px; object-fit: cover; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 30px; }
+.feat-item { display: grid; grid-template-columns: 62px 1fr; border-top: 1.5px solid var(--ink); padding: 18px 0 22px; }
+.feat-item .no { font-family: "NR Display", serif; font-weight: 300; font-size: 40px; line-height: 44px; color: var(--accent); font-feature-settings: "lnum", "tnum"; }
+.feat-item b { display: block; font-family: "NR Text", serif; font-weight: 400; font-size: 33px; line-height: 40px; }
+.feat-item span { display: block; font-size: 22px; line-height: 30px; color: var(--graphite); margin-top: 4px; }
+.house-line { margin-top: 10px; font-size: 23px; line-height: 34px; color: var(--body); }
+.house-line b { font-weight: 500; color: var(--ink); }
+
+/* 5–9 Wohnungen */
+.unit-img { width: 1080px; height: 720px; object-fit: cover; }
+.unit-cap { position: absolute; left: var(--m); right: var(--m); top: 740px; }
+.unit-body { position: absolute; left: var(--m); right: var(--m); top: 836px; display: grid; grid-template-columns: 500px 1fr; column-gap: 40px; }
+.unit-body h2 { font-size: 72px; line-height: 76px; margin-top: 16px; }
+.unit-body h2 .title-sub { display: block; font-size: 46px; line-height: 56px; margin-top: 6px; }
+.unit-body .sub { font-family: "NR Text", serif; font-weight: 350; font-size: 32px; line-height: 42px; color: var(--graphite); margin-top: 18px; }
+.facts { width: 100%; border-collapse: collapse; margin-top: 12px; font-feature-settings: "tnum", "lnum"; }
+.facts td { font-size: 27px; line-height: 36px; padding: 13px 0 12px; border-bottom: 1px solid var(--rule); }
+.facts tr:first-child td { border-top: 1.5px solid var(--ink); }
+.facts td:first-child { color: var(--graphite); padding-right: 20px; white-space: nowrap; }
+.facts td:last-child { text-align: right; color: var(--body); }
+.facts tr.strong td:last-child { color: var(--ink); font-weight: 500; }
+
+/* 10 Lage */
+.map-box { position: absolute; left: 0; top: 0; width: 1080px; height: 953px; }
+.map-box svg { width: 1080px; height: 953px; display: block; }
+.map-label { font-family: "Plex", sans-serif; font-size: 2.15px; font-weight: 500; letter-spacing: 0.1px; fill: var(--ink); }
+.map-house { font-size: 2.5px; }
+.map-small { font-family: "Plex", sans-serif; font-size: 1.8px; fill: var(--graphite); }
+.lage { position: absolute; left: var(--m); right: var(--m); top: 1046px; display: grid; grid-template-columns: auto 1fr; column-gap: 30px; align-items: end; }
+.lage .big { font-family: "NR Display", serif; font-weight: 300; font-size: 190px; line-height: 136px; color: var(--accent); }
+.lage .big-text { font-family: "NR Text", serif; font-weight: 350; font-size: 38px; line-height: 48px; padding-bottom: 4px; }
+.lage-more { position: absolute; left: var(--m); right: var(--m); top: 1218px; padding-top: 20px; border-top: 1.5px solid var(--ink); font-size: 24px; line-height: 34px; color: var(--body); }
+
+/* 11 Kontakt */
+.contact-img { width: 1080px; height: 600px; object-fit: cover; object-position: 50% 42%; }
+.contact { position: absolute; left: var(--m); right: var(--m); top: 664px; display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: start; }
+.contact h2 { font-size: 72px; line-height: 76px; margin-top: 14px; }
+.contact .name { font-family: "NR Text", serif; font-weight: 400; font-size: 44px; line-height: 54px; margin-top: 40px; }
+.contact .phone { font-family: "NR Display", serif; font-weight: 300; font-size: 84px; line-height: 90px; margin-top: 6px; letter-spacing: -0.01em; }
+.contact .mail { font-size: 28px; line-height: 38px; color: var(--body); margin-top: 10px; }
+.qr { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 160px; }
+.qr .tile { background: #f4f0e9; padding: 20px; }
+.qr .tile img { width: 220px; height: 220px; }
+.qr figcaption { font-size: 20px; line-height: 28px; color: var(--graphite); text-align: center; }
+.contact-foot { position: absolute; left: var(--m); right: var(--m); bottom: 64px; padding-top: 20px; border-top: 1px solid var(--rule);
+  display: flex; justify-content: space-between; font-size: 22px; line-height: 30px; color: var(--graphite); }
