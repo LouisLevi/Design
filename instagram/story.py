@@ -1,7 +1,7 @@
 """Instagram-Story (9:16, 1080 × 1920 px) im Stil des schwarzen Aushangs.
 
 Aufruf: python3 instagram/story.py
-Ergebnis: instagram/Instagram_Story.jpg (+ story.html zum Prüfen)
+Ergebnis: instagram/Instagram_Story.png, 1080 × 1920 px (Full HD hochkant), verlustfrei (+ story.html zum Prüfen)
 Oben (Profilzeile) und unten (Antwortfeld, Sticker) bleiben frei von Text: wichtige Inhalte zwischen
 y = 250 und y = 1620 px.
 """
@@ -54,10 +54,10 @@ def main():
                "shots": [{"selector": ".story", "file": "story.png"}]})
     im = Image.open(tmp / "story.png").convert("RGB")
     assert abs(im.width / im.height - 9 / 16) < 0.002, im.size
-    im.resize((1080, 1920), Image.LANCZOS).save(ROOT / "Instagram_Story.jpg", "JPEG", quality=93, subsampling=0, optimize=True)
+    im.resize((1080, 1920), Image.LANCZOS).save(ROOT / "Instagram_Story.png", "PNG", optimize=True)
     (tmp / "story.png").unlink()
     tmp.rmdir()
-    print("Instagram_Story.jpg 1080 × 1920")
+    print("Instagram_Story.png 1080 × 1920")
 
 
 if __name__ == "__main__":

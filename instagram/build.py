@@ -1,9 +1,9 @@
-"""Bilder für Instagram (Hochformat 4:5, 1080 × 1350 px, JPEG in sRGB).
+"""Bilder für Instagram (Hochformat 4:5, 1536 × 1920 px – lange Seite Full HD –, verlustfrei als PNG in sRGB).
 
 Aufruf: python3 instagram/build.py
 Ergebnis in instagram/:
-- Instagram_Aushang_dunkel.jpg            schwarzer Aushang (Variante B4 dunkel) ohne Abreißstreifen
-- Instagram_Expose_01_….jpg bis _11_….jpg Karussell zum Exposé (in dieser Reihenfolge hochladen)
+- Instagram_Aushang_dunkel.png            schwarzer Aushang (Variante B4 dunkel) ohne Abreißstreifen
+- Instagram_Expose_01_….png bis _11_….png Karussell zum Exposé (in dieser Reihenfolge hochladen)
 - Instagram_Expose_Karussell.zip          alle Karussell-Bilder in einer Datei
 - Bildunterschriften.txt                  Texte zum Einfügen unter die Beiträge
 
@@ -25,7 +25,7 @@ sys.path.insert(0, str(REPO / "expose"))
 import build as EX  # noqa: E402
 
 NB = EX.NB
-SIZE = (1080, 1350)
+SIZE = (1536, 1920)   # 4:5, gerendert in 2160 × 2700 und verkleinert
 ADDRESS, CITY, MOVE_IN, CONTACT = EX.ADDRESS, EX.CITY, EX.MOVE_IN, EX.CONTACT
 R = "../renderings"
 IMG = "../expose/assets/img"
@@ -147,7 +147,7 @@ def build_slides():
 <div class="contact-foot"><span>{ADDRESS} · {CITY}</span><span>Erstbezug ab {MOVE_IN}</span></div>""")
 
 
-CAPTIONS = f"""Bildunterschrift Aushang (Instagram_Aushang_dunkel.jpg)
+CAPTIONS = f"""Bildunterschrift Aushang (Instagram_Aushang_dunkel.png)
 -------------------------------------------------------
 Wohnungen zu vermieten – Erstbezug im Neubau ab {MOVE_IN}.
 
@@ -183,10 +183,10 @@ def render(job):
     path.unlink()
 
 
-def finish(png, jpg):
+def finish(png, out):
     im = Image.open(png).convert("RGB")
     assert abs(im.width / im.height - 0.8) < 0.003, (png, im.size)
-    im.resize(SIZE, Image.LANCZOS).save(jpg, "JPEG", quality=93, subsampling=0, optimize=True)
+    im.resize(SIZE, Image.LANCZOS).save(out, "PNG", optimize=True)
     png.unlink()
 
 
@@ -196,7 +196,7 @@ def main():
     # Aushang: A4-Seite ohne Abreißstreifen, oberer Teil 210 × 262,5 mm = genau 4:5
     render({"html": str(REPO / "aushang" / "aushang_b4_dunkel.html"), "out_dir": str(tmp), "scale": 2160 / (210 / 25.4 * 96),
             "shots": [{"selector": ".page", "file": "aushang.png", "hide": ".strips", "height_mm": 262.5}]})
-    finish(tmp / "aushang.png", ROOT / "Instagram_Aushang_dunkel.jpg")
+    finish(tmp / "aushang.png", ROOT / "Instagram_Aushang_dunkel.png")
 
     build_slides()
     head = ('<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Instagram-Karussell Exposé</title>'
@@ -206,7 +206,7 @@ def main():
             "shots": [{"selector": ".slide", "index": i, "file": f"{n}.png"} for i, (n, _) in enumerate(SLIDES)]})
     names = []
     for n, _ in SLIDES:
-        out = ROOT / f"Instagram_Expose_{n}.jpg"
+        out = ROOT / f"Instagram_Expose_{n}.png"
         finish(tmp / f"{n}.png", out)
         names.append(out)
     tmp.rmdir()
