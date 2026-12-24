@@ -3,7 +3,7 @@
 Aufruf: python3 instagram/build.py
 Ergebnis in instagram/:
 - Instagram_Aushang_dunkel.png            schwarzer Aushang (Variante B4 dunkel) ohne Abreißstreifen
-- Instagram_Expose_01_….png bis _11_….png Karussell zum Exposé (in dieser Reihenfolge hochladen)
+- Instagram_Expose_01_….png bis _16_….png Karussell zum Exposé (in dieser Reihenfolge hochladen)
 - Instagram_Expose_Karussell.zip          alle Karussell-Bilder in einer Datei
 - Bildunterschriften.txt                  Texte zum Einfügen unter die Beiträge
 
@@ -102,7 +102,10 @@ def build_slides():
     Waschküche, Garten. Stellplatz {eur(EX.PARKING)} im Monat, Wallbox möglich.</p>
 </div>""")
 
-    # 5–9 Wohnungen
+    # 5–14 Wohnungen: je Innenansicht mit Eckdaten, danach die Luftansicht mit den Räumen
+    short = {"Erdgeschoss": "Wohnung Erdgeschoss", "Erdgeschoss in Richtung Garten": "Erdgeschoss, Richtung Garten",
+             "1. Obergeschoss": "Wohnung 1.&nbsp;Obergeschoss", "2. Obergeschoss": "Wohnung 2.&nbsp;Obergeschoss",
+             "Untergeschoss": "Wohnung Untergeschoss"}
     for i, u in enumerate(units, 1):
         facts = [("Wohnfläche", EX.m2(u["area"]), True), ("Kaltmiete", eur(u["rent"]), True),
                  ("Nebenkosten", eur(u["nk"]), False)]
@@ -111,7 +114,8 @@ def build_slides():
         facts.append(("Bezugsfrei ab", MOVE_IN, False))
         rows_f = "".join(f'<tr class="{"strong" if s else ""}"><td>{k}</td><td>{v}</td></tr>' for k, v, s in facts)
         slug = {1: "Erdgeschoss", 2: "Erdgeschoss_Garten", 4: "1_Obergeschoss", 5: "2_Obergeschoss", 6: "Untergeschoss"}[u["n"]]
-        slide(f"{4 + i:02d}_Wohnung_{slug}", f"""
+        no = 3 + 2 * i
+        slide(f"{no:02d}_Wohnung_{slug}", f"""
 <img class="unit-img" src="{IMG}/w{u["n"]}-innen.jpg" alt="">
 <div class="unit-cap"><p class="caption"><b>Wohnung {u["label"]}, {u["room_caption"]}.</b> Visualisierung – Einrichtung beispielhaft</p></div>
 <div class="unit-body">
@@ -122,16 +126,29 @@ def build_slides():
   </div>
   <table class="facts">{rows_f}</table>
 </div>""")
+        room_rows = "".join(f'<tr><td>{r}</td><td>{EX.m2(a)}</td></tr>' for r, a in u["rooms"])
+        room_rows += f'<tr class="sum"><td>Wohnfläche</td><td>{EX.m2(u["area"])}</td></tr>'
+        slide(f"{no + 1:02d}_Wohnung_{slug}_Luftansicht", f"""
+<div class="aerial-head">
+  <div class="kicker accent">Wohnungen {i:02d} / {len(units):02d} · Luftansicht</div>
+  <h2 class="display">{short[u["label"]]}</h2>
+</div>
+<div class="aerial-box"><img src="{IMG}/dark/w{u["n"]}-luft.jpg" alt=""></div>
+<div class="aerial-cap"><p class="caption"><b>Luftansicht.</b> Visualisierung – Einrichtung beispielhaft</p></div>
+<div class="rooms-block">
+  <div class="kicker">Räume</div>
+  <table class="rooms">{room_rows}</table>
+</div>""")
 
-    # 10 Lage
-    slide("10_Lage", f"""
+    # 15 Lage
+    slide("15_Lage", f"""
 <div class="map-box">{lagemap}</div>
 <div class="under" style="top:968px"><p class="caption"><b>Lage in Kassel.</b> Straßenbahn hellbraun. Kartendaten © OpenStreetMap-Mitwirkende</p></div>
 <div class="lage"><span class="big num">2</span><span class="big-text">Minuten zu Fuß<br>zur Straßenbahn</span></div>
 <p class="lage-more">Autobahn in einer Minute. Einkauf, Ärzte, Schulen, Kitas und Universität in unmittelbarer Nähe.</p>""")
 
-    # 11 Kontakt
-    slide("11_Kontakt", f"""
+    # 16 Kontakt
+    slide("16_Kontakt", f"""
 <img class="contact-img" src="{R}/aussenansichten/hochskaliert/Aussenansicht_Abend_Strasse_schraeg.jpg" alt="">
 <div class="contact">
   <div>
@@ -159,9 +176,9 @@ Besichtigung und Anfragen: {CONTACT["name"]}, Telefon {CONTACT["phone"]}, {CONTA
 #Kassel #KasselNiederzwehren #Mietwohnung #WohnungKassel #Neubau #Erstbezug #Wohnungssuche
 
 
-Bildunterschrift Exposé-Karussell (Instagram_Expose_01 bis 11)
+Bildunterschrift Exposé-Karussell (Instagram_Expose_01 bis 16)
 --------------------------------------------------------------
-Fünf neue Mietwohnungen in Kassel-Niederzwehren – zum Durchwischen: Haus, Wohnungen mit Preisen, Ausstattung, Lage und Kontakt.
+Fünf neue Mietwohnungen in Kassel-Niederzwehren – zum Durchwischen: Haus, Wohnungen mit Preisen und Luftansichten, Ausstattung, Lage und Kontakt.
 
 Untergeschoss, 1 Zimmer, 33,24 m²: 595 € kalt + 75 € Nebenkosten
 2. Obergeschoss mit Terrasse, 2 Zimmer, 44,70 m²: 715 € + 100 €
